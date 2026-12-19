@@ -33,7 +33,6 @@ src/forecast.py          naive / seasonal-naive / ETS models, rolling backtest, 
 src/insights.py          builds reports/business_insights.md from the data
 app.py                   Streamlit dashboard (filters, 4 tabs)
 tests/                   SQL cleaning, forecasting and dashboard smoke tests
-INTERVIEW_NOTES.md       pitch, walkthrough and likely questions (read this!)
 ```
 
 ## How the forecast works
@@ -45,10 +44,11 @@ INTERVIEW_NOTES.md       pitch, walkthrough and likely questions (read this!)
    move the cut-off forward 3 times. Average **MAPE** per model decides the winner.
 4. The winner forecasts the next 6 months; ETS also gives an 80% prediction band.
 
-## Limitations (good to say out loud in interviews)
+## Limitations 
 
 - The forecast only knows past patterns: it cannot anticipate promotions, price changes or shocks.
 - About 48 months of data allows only a few backtest folds, so the MAPE itself is a rough estimate.
 - MAPE is unstable when actual values are near zero (not an issue for company-wide monthly totals,
   but it can be for tiny region/category selections).
 - Insights describe correlation in this dataset, not proven causes (e.g. discounts and losses).
+
